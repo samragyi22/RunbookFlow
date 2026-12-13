@@ -145,7 +145,6 @@ export const listRuns = async (
   const [items, total] = await Promise.all([
     Run.find(filter)
       .populate('startedBy', 'name _id')
-      .populate('completedBy', 'name _id')
       .populate('stepResults.completedBy', 'name _id')
       .sort({ startedAt: -1 })
       .skip(skip)
@@ -167,7 +166,6 @@ export const listRuns = async (
 export const getRun = async (userId, runId) => {
   const run = await Run.findOne({ _id: runId, startedBy: userId })
     .populate('startedBy', 'name _id')
-    .populate('completedBy', 'name _id')
     .populate('stepResults.completedBy', 'name _id');
   if (!run) {
     throw ApiError.notFound('Run not found');
@@ -188,7 +186,7 @@ export const resolveStep = async (userId, runId, order, { status = 'done', note 
 
   await run.save();
 
-  return run.populate('startedBy', 'name _id').populate('completedBy', 'name _id');
+  return run.populate('startedBy', 'name _id');
 };
 
 export const completeRun = async (userId, runId) => {
@@ -204,7 +202,7 @@ export const completeRun = async (userId, runId) => {
 
   await run.save();
 
-  return run.populate('startedBy', 'name _id').populate('completedBy', 'name _id');
+  return run.populate('startedBy', 'name _id');
 };
 
 export const abortRun = async (userId, runId) => {
@@ -220,7 +218,7 @@ export const abortRun = async (userId, runId) => {
 
   await run.save();
 
-  return run.populate('startedBy', 'name _id').populate('completedBy', 'name _id');
+  return run.populate('startedBy', 'name _id');
 };
 
 export { secondsBetween, findStepByOrder, getNextPendingStep, allStepsResolved, prepareRunSnapshot, validateRunCanModify, validateStepCanResolve, applyStepResolution, applyRunCompletion, applyRunAbort, buildListFilter };
