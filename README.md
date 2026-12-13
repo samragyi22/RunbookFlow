@@ -217,13 +217,17 @@ All routes are prefixed with `/api`. Success responses are `{ success: true, dat
 
 ## Screenshots
 
-| Runbooks list with stats | Live run |
-| --- | --- |
-| ![Runbooks list with stats](docs/screenshots/runbooks-list.png) | ![Live run](docs/screenshots/live-run.png) |
+![Runbooks list](docs/screenshots/runbooks-list.png)
+Runbooks list with severity badges, tags and per-runbook run stats
 
-| Run history | Run summary |
-| --- | --- |
-| ![Run history](docs/screenshots/run-history.png) | ![Run summary](docs/screenshots/run-summary.png) |
+![Live run](docs/screenshots/live-run.png)
+Live run page with running timers, highlighted current step, notes, Done/Skip and copy-to-clipboard commands
+
+![Run history](docs/screenshots/run-history.png)
+Run history with filters, status badges and durations
+
+![Run summary](docs/screenshots/run-summary.png)
+Run summary with per-step duration chart and step timeline (slowest step highlighted)
 
 ## Known Limitations
 
