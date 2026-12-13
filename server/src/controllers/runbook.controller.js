@@ -49,3 +49,8 @@ export const duplicateRunbook = asyncHandler(async (req, res) => {
   const runbook = await runbookService.duplicateRunbook(req.user._id, req.params.id);
   res.status(201).json({ success: true, data: runbook });
 });
+
+export const getRunbookStats = asyncHandler(async (req, res) => {
+  const stats = await runbookService.getRunbookStats(req.user._id, req.params.id);
+  res.status(200).json({ success: true, data: stats });
+});

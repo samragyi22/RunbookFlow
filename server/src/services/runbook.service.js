@@ -1,5 +1,6 @@
 import ApiError from '../utils/ApiError.js';
 import Runbook from '../models/Runbook.js';
+import Run from '../models/Run.js';
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -97,4 +98,77 @@ export const duplicateRunbook = async (userId, runbookId) => {
       command: step.command,
     })),
   });
+};
+
+const round = (value) => Math.round(value ?? 0);
+
+const toStepSummary = (step) => ({
+  order: step._id,
+  title: step.title,
+});
+
+export const getRunbookStats = async (userId, runbookId) => {
+  const runbook = await getRunbook(userId, runbookId);
+
+  const [facets] = await Run.aggregate([
+    { $match: { runbook: runbook._id } },
+    {
+      $facet: {
+        totals: [{ $group: { _id: null, totalRuns: { $sum: 1 } } }],
+        completed: [
+          { $match: { status: 'completed' } },
+          {
+            $group: {
+              _id: null,
+              completedRuns: { $sum: 1 },
+              avgDurationSec: { $avg: '$totalDurationSec' },
+            },
+          },
+        ],
+        slowestStep: [
+          { $unwind: '$stepResults' },
+          { $match: { 'stepResults.status': 'done', 'stepResults.durationSec': { $ne: null } } },
+          {
+            $group: {
+              _id: '$stepResults.order',
+              title: { $first: '$stepResults.title' },
+              avgDurationSec: { $avg: '$stepResults.durationSec' },
+            },
+          },
+          { $sort: { avgDurationSec: -1, _id: 1 } },
+          { $limit: 1 },
+        ],
+        mostSkippedStep: [
+          { $unwind: '$stepResults' },
+          { $match: { 'stepResults.status': 'skipped' } },
+          {
+            $group: {
+              _id: '$stepResults.order',
+              title: { $first: '$stepResults.title' },
+              skipCount: { $sum: 1 },
+            },
+          },
+          { $sort: { skipCount: -1, _id: 1 } },
+          { $limit: 1 },
+        ],
+      },
+    },
+  ]);
+
+  const totals = facets?.totals?.[0];
+  const completed = facets?.completed?.[0];
+  const slowest = facets?.slowestStep?.[0];
+  const mostSkipped = facets?.mostSkippedStep?.[0];
+
+  return {
+    totalRuns: totals?.totalRuns ?? 0,
+    completedRuns: completed?.completedRuns ?? 0,
+    avgDurationSec: round(completed?.avgDurationSec),
+    slowestStep: slowest
+      ? { ...toStepSummary(slowest), avgDurationSec: round(slowest.avgDurationSec) }
+      : null,
+    mostSkippedStep: mostSkipped
+      ? { ...toStepSummary(mostSkipped), skipCount: mostSkipped.skipCount }
+      : null,
+  };
 };

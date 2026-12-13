@@ -35,7 +35,8 @@ const listRules = [
 router.get('/', validate(listRules), runbookController.listRunbooks);
 router.post('/', validate(runbookBodyRules), runbookController.createRunbook);
 
-// GET /:id/stats is implemented separately (run statistics aggregation).
+// Run statistics for a single runbook (aggregated from the Run collection).
+router.get('/:id/stats', validate([idParam]), runbookController.getRunbookStats);
 
 router.get('/:id', validate([idParam]), runbookController.getRunbook);
 router.put('/:id', validate([idParam, ...runbookBodyRules]), runbookController.updateRunbook);
