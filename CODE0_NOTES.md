@@ -12,11 +12,10 @@
 
 **Final outcome:** Run.js committed.
 
-**Screenshots:** 
-![Prompt and exploration](<Task1 - 1.png>)
-![Code0 summary](Task1-2.png)
-![Generated Run.js](Task1-3.png)
-![alt text](image.png)
+**Screenshots:**
+![Prompt and exploration](docs/screenshots/Task1-1.png)
+![Code0 summary](docs/screenshots/Task1-2.png)
+![Generated Run.js](docs/screenshots/Task1-3.png)
 
 ## Task 2: Run service, controller and routes
 
@@ -37,9 +36,9 @@
 **Final outcome:** Run endpoints working end to end with the frontend; committed as "feat: add run endpoints with step timing and ordering rules (Code0)".
 
 **Screenshots:**
-![Prompt](Task2-1.png)
-![Code0 exploration and summary](Task2-2.png)
-![Timing helpers in run.service.js](Task2-3.png)
+![Prompt](docs/screenshots/Task2-1.png)
+![Code0 exploration and summary](docs/screenshots/Task2-2.png)
+![Timing helpers in run.service.js](docs/screenshots/Task2-3.png)
 
 ## Task 3: Tests for run logic
 **Prompt I gave Code0:** Using the same node:test setup already in server/test, add tests for the pure timing helpers in run.service.js only: secondsBetween, applyStepResolution, applyRunCompletion, validateStepCanResolve (out-of-order and already-resolved -> 409), validateRunCanModify (completed/aborted -> 409). Use plain objects and fixed dates. No server, no database, no curl, no Supertest. Run npm test and report the output.

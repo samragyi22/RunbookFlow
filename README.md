@@ -217,15 +217,13 @@ All routes are prefixed with `/api`. Success responses are `{ success: true, dat
 
 ## Screenshots
 
-Code0 task captures (model, endpoints and timing rules):
+| Runbooks list with stats | Live run |
+| --- | --- |
+| ![Runbooks list with stats](docs/screenshots/runbooks-list.png) | ![Live run](docs/screenshots/live-run.png) |
 
-| Run model | Run endpoints | Timing helpers |
-| --- | --- | --- |
-| ![Run model prompt](docs/screenshots/Task1-1.png) | ![Code0 summary](docs/screenshots/Task1-2.png) | ![Generated Run.js](docs/screenshots/Task1-3.png) |
-
-| Prompt | Code0 exploration | Timing helpers in run.service.js |
-| --- | --- | --- |
-| ![Prompt](docs/screenshots/Task2-1.png) | ![Code0 exploration](docs/screenshots/Task2-2.png) | ![Timing helpers](docs/screenshots/Task2-3.png) |
+| Run history | Run summary |
+| --- | --- |
+| ![Run history](docs/screenshots/run-history.png) | ![Run summary](docs/screenshots/run-summary.png) |
 
 ## Known Limitations
 
@@ -249,6 +247,16 @@ This project was built with two AI collaborators and a human reviewer in the loo
 - **Task 1 — the `Run` model.** Code0 explored the existing models first and produced `Run.js` with the same conventions (timestamps, validation messages, `_id: false` subdocuments), the indexes and the snapshot design. The output matched the spec, so nothing had to change.
 - **Task 2 — the run endpoints** (`run.service.js`, `run.controller.js`, `run.routes.js`): start, list, get, resolve step, complete and abort, with the timing rules factored into small pure helpers and 409 guards for out-of-order / double-resolve / finished runs.
 - **The tests** covering the run service and the endpoint timing/ownership behaviour.
+
+Code0 task captures:
+
+| Run model | Run endpoints | Timing helpers |
+| --- | --- | --- |
+| ![Run model prompt](docs/screenshots/Task1-1.png) | ![Code0 summary](docs/screenshots/Task1-2.png) | ![Generated Run.js](docs/screenshots/Task1-3.png) |
+
+| Prompt | Code0 exploration | Timing helpers in run.service.js |
+| --- | --- | --- |
+| ![Prompt](docs/screenshots/Task2-1.png) | ![Code0 exploration](docs/screenshots/Task2-2.png) | ![Timing helpers](docs/screenshots/Task2-3.png) |
 
 The most valuable moment was a bug the human caught in review, not the AI: Code0's `startRun` loaded the runbook **without an ownership check**, so any signed-in user could start a run from another user's runbook. It was spotted in Code0's own summary, then fixed by scoping the query with `createdBy` and returning a 404 (so a runbook you don't own is indistinguishable from one that doesn't exist), with a regression test added alongside.
 
