@@ -149,7 +149,7 @@ function RunPage() {
           </div>
         </div>
 
-        <ProgressBar value={resolvedCount} max={totalCount} label="Steps resolved" />
+        <ProgressBar value={resolvedCount} max={totalCount} label="Steps resolved" unit="step" />
 
         {!finished ? (
           <div className="row row--end">

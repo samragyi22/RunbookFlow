@@ -9,7 +9,7 @@ import Loading from '../components/Loading.jsx';
 import Pagination from '../components/Pagination.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
 import StatsPanel from '../components/StatsPanel.jsx';
-import { SEVERITIES } from '../utils/format.js';
+import { SEVERITIES, pluralizeSteps } from '../utils/format.js';
 
 const LIMIT = 6;
 
@@ -209,7 +209,7 @@ function RunbooksPage() {
                   </div>
                 ) : null}
 
-                <span className="muted text-sm">{runbook.steps?.length || 0} steps</span>
+                <span className="muted text-sm">{pluralizeSteps(runbook.steps?.length || 0)}</span>
 
                 <StatsPanel runbookId={runbook._id} />
 

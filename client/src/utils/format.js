@@ -18,3 +18,11 @@ export const formatDateTime = (value) => {
   if (!value) return '—';
   return new Date(value).toLocaleString();
 };
+
+export const pluralWord = (count, singular, plural = `${singular}s`) =>
+  count === 1 ? singular : plural;
+
+export const pluralize = (count, singular, plural) =>
+  `${count} ${pluralWord(count, singular, plural)}`;
+
+export const pluralizeSteps = (count) => pluralize(count, 'step');

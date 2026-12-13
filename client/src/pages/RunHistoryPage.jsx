@@ -7,7 +7,7 @@ import ErrorState from '../components/ErrorState.jsx';
 import Loading from '../components/Loading.jsx';
 import Pagination from '../components/Pagination.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
-import { RUN_STATUSES, formatDateTime, formatDuration } from '../utils/format.js';
+import { RUN_STATUSES, formatDateTime, formatDuration, pluralizeSteps } from '../utils/format.js';
 
 const LIMIT = 10;
 
@@ -143,6 +143,7 @@ function RunHistoryPage() {
               <thead>
                 <tr>
                   <th>Runbook</th>
+                  <th>Steps</th>
                   <th>Status</th>
                   <th>Started</th>
                   <th>Completed</th>
@@ -154,6 +155,7 @@ function RunHistoryPage() {
                 {runs.map((run) => (
                   <tr key={run._id}>
                     <td>{run.runbookTitle}</td>
+                    <td>{run.stepResults ? pluralizeSteps(run.stepResults.length) : '—'}</td>
                     <td>
                       <StatusBadge status={run.status} />
                     </td>

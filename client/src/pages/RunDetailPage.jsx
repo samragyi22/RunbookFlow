@@ -13,7 +13,7 @@ import { getRun } from '../api/run.api.js';
 import ErrorState from '../components/ErrorState.jsx';
 import Loading from '../components/Loading.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
-import { formatDateTime, formatDuration } from '../utils/format.js';
+import { formatDateTime, formatDuration, pluralizeSteps } from '../utils/format.js';
 
 function RunDetailPage() {
   const { id } = useParams();
@@ -84,7 +84,8 @@ function RunDetailPage() {
             <StatusBadge status={run.status} />
           </div>
           <p>
-            Started by {run.startedBy?.name || 'Unknown'} · {formatDateTime(run.startedAt)}
+            Started by {run.startedBy?.name || 'Unknown'} · {formatDateTime(run.startedAt)} ·{' '}
+            {pluralizeSteps(steps.length)}
           </p>
         </div>
         <div className="row">
